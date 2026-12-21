@@ -1,17 +1,10 @@
 # Agent Trust Check — Claude plugin
 
-Before you install an MCP server, plugin or skill, know who made it, what it can do and whether it is safe. Agent Trust Check combines public security databases with a review of the component's tools, permissions and code — and gives a clear verdict.
+Before you add an MCP server, plugin or skill, know who made it, what it can do and whether it is safe. Agent Trust Check combines public security databases with a review of the component's tools, permissions and code — and gives a clear verdict.
 
-## Install
+## Get it
 
-**Claude app (web, desktop):** Plugins → add a marketplace from a GitHub repository → `xelA31B/agent-trust-check` → install **Agent Trust Check**. Once approved in the Claude directory, search for **Agent Trust Check** in Plugins.
-
-**Claude Code (VS Code or terminal):**
-
-```
-/plugin marketplace add xelA31B/agent-trust-check
-/plugin install agent-trust-check@agent-trust-check
-```
+In Claude (web, desktop or Claude Code), open **Plugins**, search the directory for **Agent Trust Check** and add it.
 
 ## Commands
 
@@ -19,18 +12,18 @@ Type `/` in Claude and pick a command:
 
 | Command | What it does |
 |---|---|
-| `/trust-check [MCP server, package, repo or URL]` | Pre-install trust verdict: ✅ Install · ⚠️ With conditions · ⛔ Do not install |
+| `/trust-check [MCP server, package, repo or URL]` | Pre-adoption trust verdict: ✅ Safe to add · ⚠️ With conditions · ⛔ Do not add |
 | `/trust-compare [job or list]` | Compare 2–5 options for the same job and recommend the safest |
-| `/trust-watch [scope]` | Re-check installed components for new advisories and changes |
+| `/trust-watch [scope]` | Re-check the components you use for new advisories and changes |
 
 ## Data sources (free, public)
 
 | Source | What it adds |
 |---|---|
 | OpenSSF Scorecard | Security health score of the repository (maintenance, code review, branch protection, pinned dependencies, signed releases…) |
-| deps.dev | Versions, licences and known vulnerabilities of the exact package version |
+| Open Source Insights | Versions, licences and known vulnerabilities of the exact package version |
 | GitHub | Owner, age, activity, archived status |
-| npm / PyPI | Maintainers, release history, install scripts |
+| JavaScript and Python registries | Maintainers, release history, lifecycle scripts |
 | Official MCP Registry | Verified publisher namespace, declared packages and remotes |
 
 Risks are mapped to the OWASP Top 10 for MCP and for LLM Applications. Every finding comes with evidence.
@@ -41,7 +34,7 @@ Full data checks work best in **Claude Code** (VS Code or terminal). In the Clau
 
 ## Principles
 
-Read-only: never installs, runs or connects to what it checks. Concise reports in the language of your request, as a branded HTML report where supported. Schedule regular re-checks on your own frequency, day and time.
+Read-only: never adds, runs or connects to what it checks. Concise reports in the language of your request, as a branded HTML report where supported. Schedule regular re-checks on your own frequency, day and time.
 
 ## License
 
